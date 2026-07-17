@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>!! ღ</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            margin: 0;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgb(123, 0, 255), rgb(80, 0, 180));
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+            overflow: hidden; /* impede scroll quando o botão "Não" foge */
+            position: relative;
+        }
+
+        /* corações caindo no fundo */
+        .coracao {
+            position: fixed;
+            top: -10%;
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.85);
+            pointer-events: none;
+            user-select: none;
+            animation-name: cair;
+            animation-timing-function: linear;
+            animation-iteration-count: infinite;
+            z-index: 0;
+        }
+
+        @keyframes cair {
+            from {
+                transform: translateY(0) rotate(0deg);
+            }
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        .painel {
+            position: relative;
+            z-index: 1;
+            background-color: white;
+            width: 90%;
+            max-width: 420px;
+            border-radius: 24px;
+            text-align: center;
+            padding: 40px 30px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+            animation: aparecer 0.5s ease-out;
+        }
+
+        @keyframes aparecer {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .painel h1 {
+            margin: 0 0 20px;
+            font-size: 1.8rem;
+            color: rgb(80, 0, 180);
+        }
+
+        .painel img {
+            width: 220px;
+            max-width: 100%;
+            border-radius: 16px;
+            margin-bottom: 20px;
+        }
+
+        .painel h2 {
+            margin: 0 0 25px;
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .botoes {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        button {
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.15s ease, background-color 0.2s ease;
+        }
+
+        #sim {
+            height: 48px;
+            min-width: 90px;
+            padding: 0 20px;
+            background-color: rgb(128, 0, 255);
+            border: 2px solid white;
+            outline: 2px solid rgb(128, 0, 255);
+            border-radius: 10px;
+            color: white;
+        }
+
+        #sim:hover {
+            background-color: rgb(150, 30, 255);
+        }
+
+        #sim {
+            transition: transform 0.25s ease, background-color 0.2s ease;
+        }
+
+        #nao {
+            height: 48px;
+            min-width: 90px;
+            padding: 0 20px;
+            background-color: rgb(111, 0, 255);
+            border: 2px solid white;
+            outline: 2px solid rgb(111, 0, 255);
+            border-radius: 10px;
+            color: white;
+            position: relative;
+        }
+
+        #nao.fugindo {
+            position: fixed;
+            z-index: 10;
+        }
+    </style>
+
+</head>
+<body>
+
+    <div class="painel">
+        <h1> ღ</h1>
+
+        <img src="https://gifman.net/wp-content/uploads/2019/06/ursinho-fofo-apaixonado.gif" alt="Ursinho fofo apaixonado">
+
+        <h2></h2>
+
+        <div class="botoes">
+            <button id="sim" onclick="parabens()">Sim!</button>
+            <button id="nao" onmouseover="fuja()" onclick="fuja()">Não!</button>
+        </div>
+    </div>
+
+    <script>
+        var tentativas = 0;
+
+        function fuja() {
+            var botaoNao = document.getElementById("nao");
+            var botaoSim = document.getElementById("sim");
+
+            // ativa posicionamento fixo só na primeira fuga
+            botaoNao.classList.add("fugindo");
+
+            var larguraJanela = window.innerWidth;
+            var alturaJanela = window.innerHeight;
+
+            var maxX = larguraJanela - botaoNao.offsetWidth - 10;
+            var maxY = alturaJanela - botaoNao.offsetHeight - 10;
+
+            var aleatorioX = Math.floor(Math.random() * maxX);
+            var aleatorioY = Math.floor(Math.random() * maxY);
+
+            botaoNao.style.left = aleatorioX + "px";
+            botaoNao.style.top = aleatorioY + "px";
+
+            // o "Sim" cresce um pouquinho a cada fuga, até um limite
+            tentativas++;
+            var escala = Math.min(1 + tentativas * 0.12, 2.5);
+            botaoSim.style.transform = "scale(" + escala + ")";
+        }
+
+        function parabens() {
+            alert("Bom, agora deixa que eu cuido de voce!: 3.");
+        }
+
+        // gera corações caindo no fundo
+        function criarCoracoes(quantidade) {
+            for (var i = 0; i < quantidade; i++) {
+                var coracao = document.createElement("div");
+                coracao.className = "coracao";
+                coracao.innerHTML = "♥";
+
+                var posicaoX = Math.random() * 100; // %
+                var duracao = 6 + Math.random() * 8; // segundos
+                var atraso = Math.random() * 10; // segundos
+                var tamanho = 1 + Math.random() * 1.8; // rem
+                var opacidade = 0.4 + Math.random() * 0.5;
+
+                coracao.style.left = posicaoX + "vw";
+                coracao.style.animationDuration = duracao + "s";
+                coracao.style.animationDelay = "-" + atraso + "s";
+                coracao.style.fontSize = tamanho + "rem";
+                coracao.style.opacity = opacidade;
+
+                document.body.appendChild(coracao);
+            }
+        }
+
+        criarCoracoes(25);
+    </script>
+
+</body>
+</html>
